@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+*.log
+.remotion/
+dist/
+out/multisig/videos/*.mp4
+out/multisig/videos/*.png
+public/music/*.mp3
+public/music/*.wav
+public/music/*.m4a
+!public/music/.gitkeep
+!public/music/README.md
