@@ -1,9 +1,16 @@
-import {loadFont} from '@remotion/google-fonts/Outfit';
+/// <reference lib="dom.iterable" />
+import {cancelRender, continueRender, delayRender, staticFile} from 'remotion';
 
-const {fontFamily} = loadFont('normal', {
-  weights: ['500', '600', '700', '800'],
-  subsets: ['latin'],
-});
+export const meshFontFamily = 'Geist Sans';
 
-/** Closest Remotion-ready stand-in for Geist Sans used in the product UI. */
-export const meshFontFamily = fontFamily;
+// Vendored from geist@1.7.2: dist/fonts/geist-sans/Geist-Variable.woff2.
+// https://github.com/vercel/geist-font — SIL OFL 1.1, license beside the font.
+if (typeof document !== 'undefined') {
+  const url = staticFile('fonts/geist/Geist-Variable.woff2');
+  const face = new FontFace(meshFontFamily, `url("${url}") format("woff2")`, {weight: '100 900'});
+  const handle = delayRender('Load local Geist Sans');
+  face.load().then((loaded) => {
+    document.fonts.add(loaded);
+    continueRender(handle);
+  }).catch((error: unknown) => cancelRender(new Error(`Could not load ${url}: ${error}`)));
+}

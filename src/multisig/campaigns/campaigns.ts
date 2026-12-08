@@ -1,429 +1,177 @@
-import type {CampaignDefinition} from './types';
+import type {CampaignDefinition, CampaignVisual} from './types';
+import {films} from './catalog.mjs';
 import {validateCampaigns} from './validation';
 
-const campaigns: CampaignDefinition[] = [
+// Keep the same example across the three shots. Phase, not marketing copy,
+// selects the screen. A shot may replace the rows (e.g. a new document version).
+const exhibit = (example: CampaignVisual) =>
+  (phase: NonNullable<CampaignVisual['phase']>, rows = example.rows): CampaignVisual =>
+    ({...example, phase, rows});
+
+const agreement = exhibit({kind: 'document-record', badge: 'Print agreement', rows: ['Version 1', 'Delivery: 12 June', 'Approved']});
+const jobs = exhibit({kind: 'task-payout', badge: 'Print shop', rows: ['Illustration', '40 ada', 'Lettering', '25 ada']});
+const transfer = exhibit({kind: 'token-flow', badge: 'Poster delivery', rows: ['Treasury', 'Print shop', '60 ada']});
+const alerts = exhibit({kind: 'notification-prefs', badge: 'Design fund', rows: ['Carol', 'carol@example.org']});
+const record = exhibit({kind: 'vote-record', badge: 'Example DRep', rows: ['Translation grant', 'The budget covers three languages.'], vote: 'Yes'});
+const pool = exhibit({kind: 'pool-delegation', badge: 'Cedar Pool', rows: ['CEDAR']});
+const chat = exhibit({kind: 'treasury-chat', badge: 'Travel fund', rows: ['How much ada is free?', '30 ada', '70 ada']});
+const backup = exhibit({kind: 'wallet-import', badge: 'Library fund', rows: ['library-fund.json']});
+const script = exhibit({kind: 'script-collateral', badge: 'Script spend', rows: ['20 ada', '5 ada', 'Alice']});
+
+const campaigns = [
   {
-    number: '01',
-    slug: 'ProductIntro',
-    category: 'promo',
-    audio: 'bed-01.mp3',
-    hookLayout: 'split',
+    ...films.setup, category: 'onboarding', audio: 'bed-01.mp3', preset: 'onboarding',
     copy: {
-      eyebrow: 'Mesh Multisig',
-      hook: 'Manage Cardano treasuries with multisig security',
-      support: 'Free, open-source, Cardano-native wallet built by Mesh for teams and organizations.',
+      eyebrow: 'Shared wallet setup',
+      hook: 'Three teammates. Two signatures.',
+      support: 'Choose who can spend from one shared wallet.',
       beats: [
-        {
-          label: 'Secure treasuries together',
-          detail: 'Multi-signature security so no single key can move funds alone.',
-          metric: 'Treasury',
-          visual: {
-            kind: 'hero-mark',
-            badge: 'Team treasury',
-            rows: ['Secure Treasuries', 'Participate in Governance', 'Collaborate'],
-          },
-        },
-        {
-          label: 'Built for teams and DAOs',
-          detail: 'Invite verified signers, manage wallets, and keep a full transaction history.',
-          visual: {
-            kind: 'signer-list',
-            badge: 'Collaboration',
-            rows: ['Invite signers', 'Shared wallets', 'Clear history'],
-          },
-        },
-        {
-          label: 'Open and Cardano-native',
-          detail: 'Use with your favorite DApps and automate with bots or MCP — you keep the keys.',
-          visual: {
-            kind: 'mcp-connect',
-            badge: 'Open platform',
-            rows: ['DApps ready', 'Bot API', 'MCP agents'],
-          },
-        },
+        {label: 'Name the wallet', detail: 'Connect your Cardano wallet and give the team treasury a name.',
+          visual: {kind: 'wallet-setup', badge: 'New multisig', rows: ['Wallet name', 'Studio fund']}},
+        {label: 'Invite the signers', detail: 'Share the setup link. Each teammate joins with their own wallet.',
+          visual: {kind: 'signers-preview', badge: 'Studio fund'}},
+        {label: 'Choose any two', detail: 'Check the names and save the rule. No one can spend alone.',
+          visual: {kind: 'hero-mark', badge: 'Studio fund', rows: ['Shared wallet', 'Any 2 of 3 signers']}},
       ],
-      cta: 'Secure your treasury',
+      cta: 'Create a shared wallet',
     },
   },
   {
-    number: '02',
-    slug: 'QuorumExplainer',
-    category: 'promo',
-    audio: 'bed-02.mp3',
+    ...films.documents, category: 'promo', audio: 'bed-02.mp3', preset: 'promo-hero',
+    features: {showHookVisual: false},
     copy: {
-      eyebrow: 'How multisig works',
-      hook: 'Every transaction needs a quorum',
-      support: 'No single point of failure — set your own threshold: at least N, all, or any.',
+      eyebrow: 'Document sign-off',
+      hook: 'Which version did we approve?',
+      support: 'Check the signatures, not the filename.',
       beats: [
-        {
-          label: 'Set your threshold',
-          detail: 'Choose at least N-of-M, require everyone, or allow any signer — your rules.',
-          metric: 'M-of-N',
-          visual: {
-            kind: 'threshold-ring',
-            badge: 'At least 3 of 5',
-            rows: ['At least N', 'All signers', 'Any signer'],
-          },
-        },
-        {
-          label: 'Every signer is invited',
-          detail: 'Co-signers join via invite and verify with their wallet — no shared seed phrases.',
-          visual: {
-            kind: 'signer-list',
-            badge: 'Verified signers',
-            rows: ['Owner invites', 'Wallet connect', 'Cryptographic verify'],
-          },
-        },
-        {
-          label: 'No single point of failure',
-          detail: 'Funds move only when the quorum is reached. One lost key does not drain the treasury.',
-          visual: {
-            kind: 'pending-tx',
-            badge: 'Quorum gate',
-            rows: ['Signatures collected', 'Threshold checked', 'Then submit'],
-          },
-        },
+        {label: 'The original agreement', detail: 'The team signed for delivery on June 12.', visual: agreement('first')},
+        {label: 'Move delivery to June 19', detail: 'The new version needs fresh approvals.',
+          visual: agreement('second', ['Version 2', 'Delivery: 19 June', '0 approvals'])},
+        {label: 'Check the original proof', detail: 'Open the version 1 proof at /verify. No wallet needed.', visual: agreement('result')},
       ],
-      cta: 'Create a multisig wallet',
+      cta: 'Verify a document', ctaPath: '/verify',
     },
   },
   {
-    number: '03',
-    slug: 'CreateWallet',
-    category: 'feature',
-    audio: 'bed-03.mp3',
+    ...films.tasks, category: 'feature', audio: 'bed-03.mp3', preset: 'feature-demo',
+    features: {showHookVisual: false},
     copy: {
-      eyebrow: 'Feature demo',
-      hook: 'Create your first multisig wallet in minutes',
-      support: 'Name the wallet, add signers, and pick the approval threshold that fits your team.',
+      eyebrow: 'Task payouts',
+      hook: 'Two finished jobs. One payout.',
+      support: 'Pay contributors from the task board.',
       beats: [
-        {
-          label: 'Start a new wallet',
-          detail: 'Connect your Cardano wallet and open the new-wallet flow.',
-          metric: 'Step 1',
-          visual: {
-            kind: 'hero-mark',
-            badge: 'New wallet',
-            rows: ['Connect wallet', 'Name treasury', 'Continue'],
-          },
-        },
-        {
-          label: 'Add co-signers',
-          detail: 'List the people or bots who will share control of the treasury.',
-          visual: {
-            kind: 'signer-list',
-            badge: 'Signers',
-            rows: ['You — owner', 'Teammate', 'Optional bot'],
-          },
-        },
-        {
-          label: 'Pick the threshold',
-          detail: 'Decide how many signatures are required before any spend or vote can go through.',
-          visual: {
-            kind: 'threshold-ring',
-            badge: 'Choose quorum',
-            rows: ['2 of 3', '3 of 5', 'All required'],
-          },
-        },
+        {label: 'Pick the finished jobs', detail: 'Select two tasks in Done that have payment recipients.', visual: jobs('first')},
+        {label: 'Check who gets what', detail: 'Bob gets 40 ada for illustration. Carol gets 25 for lettering.',
+          visual: jobs('second', ['Bob', '40 ada', 'Carol', '25 ada'])},
+        {label: 'Prepare the payout', detail: 'Confirm the preview. Both tasks now link to one unsigned transaction.', visual: jobs('result')},
       ],
-      cta: 'Open Mesh Multisig',
+      cta: 'Open your task board',
     },
   },
   {
-    number: '04',
-    slug: 'InviteSigners',
-    category: 'feature',
-    audio: 'bed-04.mp3',
+    ...films.history, category: 'promo', audio: 'bed-04.mp3', preset: 'promo-split',
+    masthead: 'Token flow', features: {showHookVisual: false},
     copy: {
-      eyebrow: 'Feature demo',
-      hook: 'Invite and verify signers',
-      support: 'Share an invite link. Signers connect their wallet and join with cryptographic verification.',
+      eyebrow: 'Transaction history',
+      hook: 'Where did those tokens go?',
+      support: 'Trace a payment after it lands on-chain.',
       beats: [
-        {
-          label: 'Send an invite link',
-          detail: 'Generate a secure invite from the wallet and share it with your co-signer.',
-          metric: 'Invite',
-          visual: {
-            kind: 'signer-list',
-            badge: 'Invite link',
-            rows: ['Copy invite URL', 'Share securely', 'Track status'],
-          },
-        },
-        {
-          label: 'Connect to accept',
-          detail: 'The invitee opens the link, connects their wallet, and confirms identity.',
-          visual: {
-            kind: 'hero-mark',
-            badge: 'Wallet connect',
-            rows: ['Open invite', 'Connect wallet', 'Accept role'],
-          },
-        },
-        {
-          label: 'Verified on the roster',
-          detail: 'Once accepted, they appear as a verified signer ready for the next quorum.',
-          visual: {
-            kind: 'signer-list',
-            badge: 'Verified',
-            rows: ['Ada — owner', 'Ben — verified', 'Cy — pending'],
-          },
-        },
+        {label: 'Find the transfer', detail: 'Step through the treasury timeline to the poster payment.', visual: transfer('first')},
+        {label: 'Follow the line', detail: 'Start at the treasury and trace the payment to its recipient.', visual: transfer('second')},
+        {label: 'Read the amount', detail: 'The print shop received 60 ada in this preprod example.', visual: transfer('result')},
       ],
-      cta: 'Invite your team',
+      cta: 'Try the Features demo', ctaPath: '/features',
     },
   },
   {
-    number: '05',
-    slug: 'PendingTx',
-    category: 'feature',
-    audio: 'bed-05.mp3',
+    ...films.alerts, category: 'feature', audio: 'bed-05.mp3', preset: 'feature-demo',
+    features: {showHookVisual: false},
     copy: {
-      eyebrow: 'Feature demo',
-      hook: 'See who still needs to sign',
-      support: 'Pending transactions show status, purpose, and which co-signers are left.',
+      eyebrow: 'Email notifications',
+      hook: 'Which requests reach your inbox?',
+      support: 'Carol wants payment alerts for one wallet.',
       beats: [
-        {
-          label: 'Build the transaction',
-          detail: 'Create a spend or governance action and send it to the signing queue.',
-          metric: 'Build',
-          visual: {
-            kind: 'pending-tx',
-            badge: 'New proposal',
-            rows: ['Amount set', 'Purpose noted', 'Awaiting signs'],
-          },
-        },
-        {
-          label: 'Collect signatures',
-          detail: 'Each signer reviews and approves in their own session — no shared keys.',
-          visual: {
-            kind: 'signer-list',
-            badge: 'Co-sign',
-            rows: ['Ada signed', 'Ben reviewing', 'Cy waiting'],
-          },
-        },
-        {
-          label: 'Submit when ready',
-          detail: 'When the quorum is met, submit on-chain with a clear history of who signed.',
-          visual: {
-            kind: 'pending-tx',
-            badge: 'Ready to submit',
-            rows: ['Quorum met', 'History saved', 'Submit tx'],
-          },
-        },
+        {label: 'Verify your email', detail: 'Confirm the address where you want signing requests to arrive.', visual: alerts('first')},
+        {label: 'Pick the wallet', detail: 'In the wallet’s notification settings, turn on email for your signer.', visual: alerts('second')},
+        {label: 'Save just the alerts you want', detail: 'Keep transaction requests on. Leave message-signing requests off.', visual: alerts('result')},
       ],
-      cta: 'Review pending txs',
+      cta: 'Set your email alerts',
     },
   },
   {
-    number: '06',
-    slug: 'GovernanceVote',
-    category: 'feature',
-    audio: 'bed-06.mp3',
+    ...films.votes, category: 'feature', audio: 'bed-06.mp3', preset: 'governance',
+    features: {showHookVisual: false},
     copy: {
-      eyebrow: 'Feature demo',
-      hook: 'Vote on Cardano governance together',
-      support: 'Browse active proposals and cast a team vote that still requires your multisig quorum.',
+      eyebrow: 'Public voting records',
+      hook: 'How did your representative vote?',
+      support: 'Look up a Cardano representative’s voting record. No wallet needed.',
       beats: [
-        {
-          label: 'Browse active proposals',
-          detail: 'See what is live on-chain and open the proposal your team wants to decide on.',
-          metric: 'Governance',
-          visual: {
-            kind: 'governance-ballot',
-            badge: 'Active proposals',
-            rows: ['Filter by epoch', 'Open details', 'Discuss off-chain'],
-          },
-        },
-        {
-          label: 'Choose Yes, No, or Abstain',
-          detail: 'Draft the vote as a pending transaction so every co-signer can review.',
-          visual: {
-            kind: 'governance-ballot',
-            badge: 'Team ballot',
-            rows: ['Yes selected', 'Rationale optional', 'Needs quorum'],
-          },
-        },
-        {
-          label: 'Sign and submit as a team',
-          detail: 'Collect signatures like any other treasury action — one wallet, shared voice.',
-          visual: {
-            kind: 'pending-tx',
-            badge: 'Vote pending',
-            rows: ['2 of 3 signed', 'One left', 'Then submit'],
-          },
-        },
+        {label: 'Find your representative', detail: 'Open the DRep explorer and select a representative.', visual: record('first')},
+        {label: 'Find the proposal', detail: 'In this example, the representative voted Yes on a translation grant.', visual: record('second')},
+        {label: 'Read the reason', detail: 'Some votes include a written rationale. Open it alongside the vote.', visual: record('result')},
       ],
-      cta: 'Explore governance',
+      cta: 'Explore DRep votes', ctaPath: '/governance/drep',
     },
   },
   {
-    number: '07',
-    slug: 'DRepStake',
-    category: 'feature',
-    audio: 'bed-07.mp3',
+    ...films.staking, category: 'feature', audio: 'bed-07.mp3', preset: 'feature-demo',
+    features: {showHookVisual: false},
     copy: {
-      eyebrow: 'Feature demo',
-      hook: 'Register as a DRep and stake the treasury',
-      support: 'Participate in governance and earn staking rewards — still gated by your multisig rules.',
+      eyebrow: 'Treasury staking',
+      hook: 'Delegate stake. Keep your ada.',
+      support: 'No transfer to the pool is needed.',
       beats: [
-        {
-          label: 'Register your team as a DRep',
-          detail: 'Create the registration transaction and gather the required signatures.',
-          metric: 'DRep',
-          visual: {
-            kind: 'governance-ballot',
-            badge: 'DRep registration',
-            rows: ['Draft cert', 'Team review', 'On-chain register'],
-          },
-        },
-        {
-          label: 'Stake and earn rewards',
-          detail: 'Delegate stake through the multisig so rewards flow under shared control.',
-          visual: {
-            kind: 'hero-mark',
-            badge: 'Staking',
-            rows: ['Choose pool', 'Delegate', 'Track rewards'],
-          },
-        },
-        {
-          label: 'Withdraw with quorum',
-          detail: 'Reward withdrawals follow the same M-of-N process as any other spend.',
-          visual: {
-            kind: 'threshold-ring',
-            badge: 'Withdraw rewards',
-            rows: ['Check balance', 'Propose withdraw', 'Sign together'],
-          },
-        },
+        {label: 'Choose a pool', detail: 'In Staking, select the pool you want to delegate to.', visual: pool('first')},
+        {label: 'Prepare the certificate', detail: 'The certificate names the pool that will receive your delegation.', visual: pool('second')},
+        {label: 'Check the destination', detail: 'Confirm the certificate names Cedar Pool. It hasn’t been submitted yet.', visual: pool('result')},
       ],
-      cta: 'Open governance tools',
+      cta: 'Open Staking',
     },
   },
   {
-    number: '08',
-    slug: 'McpAgents',
-    category: 'promo',
-    audio: 'bed-08.mp3',
-    hookLayout: 'split',
+    ...films.chat, category: 'promo', audio: 'bed-08.mp3', preset: 'mcp-agent',
+    features: {showHookVisual: false, showEyebrow: true},
     copy: {
-      eyebrow: 'AI agents',
-      hook: 'Connect any AI agent',
-      support: 'We speak MCP — no API key to paste, and no vendor lock-in.',
+      eyebrow: 'Treasury chat · MCP',
+      hook: 'What’s still available to spend?',
+      support: 'A pending payment can tie up part of your balance.',
       beats: [
-        {
-          label: 'Plug into your agent',
-          detail: 'Point your MCP client at Mesh Multisig and authorize the scopes you want.',
-          metric: 'MCP',
-          visual: {
-            kind: 'mcp-connect',
-            badge: 'mesh-multisig',
-            rows: ['Add server URL', 'Authorize scopes', 'Start chatting'],
-          },
-        },
-        {
-          label: 'Reads and drafts only',
-          detail: 'Agents can inspect wallets and draft actions. Submitting and signing stay with you.',
-          visual: {
-            kind: 'pending-tx',
-            badge: 'Human in the loop',
-            rows: ['Agent drafts', 'You review', 'Co-signers approve'],
-          },
-        },
-        {
-          label: 'You keep the keys',
-          detail: 'No pasted secrets for day-to-day agent use — signing remains with the multisig.',
-          visual: {
-            kind: 'threshold-ring',
-            badge: 'Keys stay with you',
-            rows: ['OAuth scopes', 'No vendor lock-in', 'Quorum still required'],
-          },
-        },
+        {label: 'Ask about the travel fund', detail: 'Your connected assistant only needs permission to read the wallet.', visual: chat('first')},
+        {label: 'Leave out reserved funds', detail: 'The lookup skips wallet outputs already used by pending transactions.', visual: chat('second')},
+        {label: 'Read the free balance', detail: 'Here, the remaining outputs total 70 ada before fees. Nothing was sent.', visual: chat('result')},
       ],
-      cta: 'Connect via MCP',
+      cta: 'Ask your treasury', ctaPath: '/docs/mcp',
     },
   },
   {
-    number: '09',
-    slug: 'GettingStarted',
-    category: 'onboarding',
-    audio: 'bed-01.mp3',
+    ...films.import, category: 'onboarding', audio: 'bed-01.mp3', preset: 'onboarding',
     copy: {
-      eyebrow: 'Onboarding',
-      hook: 'From empty dashboard to first transaction',
-      support: 'Create or import a wallet, invite signers, then review your first pending transaction.',
+      eyebrow: 'Import a wallet',
+      hook: 'Already have a multisig?',
+      support: 'Bring the same wallet into Mesh with its JSON backup.',
       beats: [
-        {
-          label: 'Create or import',
-          detail: 'Start fresh with a new multisig or bring an existing script wallet into Mesh.',
-          metric: 'Day one',
-          visual: {
-            kind: 'hero-mark',
-            badge: 'Getting started',
-            rows: ['Create wallet', 'Import wallet', 'Open Learn & Help'],
-          },
-        },
-        {
-          label: 'Invite your co-signers',
-          detail: 'Share invites so the people who share the treasury can join and verify.',
-          visual: {
-            kind: 'signer-list',
-            badge: 'Build the roster',
-            rows: ['Send invites', 'Accept & verify', 'Set threshold'],
-          },
-        },
-        {
-          label: 'Review a first transaction',
-          detail: 'Practice the pending-tx flow so everyone knows how approvals feel in Mesh.',
-          visual: {
-            kind: 'pending-tx',
-            badge: 'First tx',
-            rows: ['Draft a small send', 'Collect signatures', 'Submit safely'],
-          },
-        },
+        {label: 'Choose Upload JSON', detail: 'Connect your wallet. Select the backup exported by Mesh Multisig.', visual: backup('first')},
+        {label: 'Review the backup', detail: 'Check the wallet details before you confirm the import.', visual: backup('second')},
+        {label: 'Open the existing wallet', detail: 'The library fund is now in Mesh. Its ada stays put.', visual: backup('result')},
       ],
-      cta: 'Start onboarding',
+      cta: 'Import your wallet', ctaPath: '/wallets/import-wallet',
     },
   },
   {
-    number: '10',
-    slug: 'ConnectMcp',
-    category: 'onboarding',
-    audio: 'bed-02.mp3',
+    ...films.collateral, category: 'feature', audio: 'bed-02.mp3', preset: 'feature-demo',
+    masthead: 'Builder notes', features: {showHookVisual: false, showProgress: false},
     copy: {
-      eyebrow: 'Onboarding',
-      hook: 'Connect via MCP in a few steps',
-      support: 'Follow the MCP guide to wire your agent, pick scopes, and keep signing human.',
+      eyebrow: 'Plutus collateral · Preprod',
+      hook: 'What if the script fails?',
+      support: 'Collateral is separate from the payment.',
       beats: [
-        {
-          label: 'Open the MCP guide',
-          detail: 'Use the docs route and Learn & Help links so setup survives after you sign in.',
-          metric: 'Setup',
-          visual: {
-            kind: 'mcp-connect',
-            badge: 'Docs ready',
-            rows: ['/docs/mcp', 'Learn & Help', 'Copy config'],
-          },
-        },
-        {
-          label: 'Authorize scopes',
-          detail: 'Grant only the reads and drafts your agent needs — nothing more.',
-          visual: {
-            kind: 'signer-list',
-            badge: 'Scoped access',
-            rows: ['Wallet read', 'Draft actions', 'No blind submit'],
-          },
-        },
-        {
-          label: 'Draft, then co-sign',
-          detail: 'Let the agent prepare work; you and your co-signers remain the final quorum.',
-          visual: {
-            kind: 'pending-tx',
-            badge: 'Safe automation',
-            rows: ['Agent proposes', 'Humans sign', 'Treasury stays safe'],
-          },
-        },
+        {label: 'Check the payment', detail: 'This draft spends a script input to pay 20 ada.', visual: script('first')},
+        {label: 'Identify the collateral', detail: 'Alice supplies a separate ada-only input from her connected wallet.', visual: script('second')},
+        {label: 'Compare the amounts', detail: 'On-chain script failure can cost Alice up to 5 ada.', visual: script('result')},
       ],
-      cta: 'Connect your agent',
+      cta: 'Review script collateral',
     },
   },
-];
+] satisfies CampaignDefinition[];
 
 export const multisigCampaigns = validateCampaigns(campaigns);

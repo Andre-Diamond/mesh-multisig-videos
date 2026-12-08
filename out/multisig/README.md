@@ -1,34 +1,34 @@
 # Mesh Multisig video inventory
 
-Proof scaffolding for Social Video Creation: each row links a Remotion composition to its planned export path. MP4s are produced in a follow-up render pass.
+Three promos, five feature demos and two onboarding tutorials. Each MP4 uses the same number and subject as its Studio composition. MP4 links open local exports and can be regenerated with `npm run render:multisig` (video binaries and music are not tracked in Git).
 
-Source definitions: `src/multisig/campaigns/campaigns.ts`  
-Registration: `src/multisig/compositions.tsx`
+Each source link opens the campaign definitions, which use the [shared naming catalog](../../src/multisig/campaigns/catalog.mjs). [Registration](../../src/multisig/compositions.tsx) · [product sources and scope](../../context/multisig.md).
 
-| # | Composition ID | Category | Remotion source | Planned output |
-|---|----------------|----------|-----------------|----------------|
-| 01 | `Multisig-01-ProductIntro` | promo | `campaigns.ts` → ProductIntro | `out/multisig/videos/01-product-intro.mp4` |
-| 02 | `Multisig-02-QuorumExplainer` | promo | `campaigns.ts` → QuorumExplainer | `out/multisig/videos/02-quorum-explainer.mp4` |
-| 03 | `Multisig-03-CreateWallet` | feature | `campaigns.ts` → CreateWallet | `out/multisig/videos/03-create-wallet.mp4` |
-| 04 | `Multisig-04-InviteSigners` | feature | `campaigns.ts` → InviteSigners | `out/multisig/videos/04-invite-signers.mp4` |
-| 05 | `Multisig-05-PendingTx` | feature | `campaigns.ts` → PendingTx | `out/multisig/videos/05-pending-tx.mp4` |
-| 06 | `Multisig-06-GovernanceVote` | feature | `campaigns.ts` → GovernanceVote | `out/multisig/videos/06-governance-vote.mp4` |
-| 07 | `Multisig-07-DRepStake` | feature | `campaigns.ts` → DRepStake | `out/multisig/videos/07-drep-stake.mp4` |
-| 08 | `Multisig-08-McpAgents` | promo | `campaigns.ts` → McpAgents | `out/multisig/videos/08-mcp-agents.mp4` |
-| 09 | `Multisig-09-GettingStarted` | onboarding | `campaigns.ts` → GettingStarted | `out/multisig/videos/09-getting-started.mp4` |
-| 10 | `Multisig-10-ConnectMcp` | onboarding | `campaigns.ts` → ConnectMcp | `out/multisig/videos/10-connect-mcp.mp4` |
+| Film (MP4) | Category | Remotion source / composition ID |
+|---|---|---|
+| [01 · Set up a shared wallet](videos/01-shared-wallet-setup.mp4) | onboarding | [Multisig-01-SharedWalletSetup](../../src/multisig/campaigns/campaigns.ts) |
+| [02 · Verify a document version](videos/02-document-sign-off.mp4) | promo | [Multisig-02-DocumentSignOff](../../src/multisig/campaigns/campaigns.ts) |
+| [03 · Batch two task payouts](videos/03-batch-task-payouts.mp4) | feature | [Multisig-03-BatchTaskPayouts](../../src/multisig/campaigns/campaigns.ts) |
+| [04 · Trace a past transfer](videos/04-token-flow-history.mp4) | promo | [Multisig-04-TokenFlowHistory](../../src/multisig/campaigns/campaigns.ts) |
+| [05 · Choose signer email alerts](videos/05-signer-email-alerts.mp4) | feature | [Multisig-05-SignerEmailAlerts](../../src/multisig/campaigns/campaigns.ts) |
+| [06 · Read a DRep’s voting record](videos/06-drep-voting-record.mp4) | feature | [Multisig-06-DRepVotingRecord](../../src/multisig/campaigns/campaigns.ts) |
+| [07 · Delegate treasury stake](videos/07-treasury-staking.mp4) | feature | [Multisig-07-TreasuryStaking](../../src/multisig/campaigns/campaigns.ts) |
+| [08 · Ask what’s available to spend](videos/08-mcp-available-funds.mp4) | promo | [Multisig-08-MCPAvailableFunds](../../src/multisig/campaigns/campaigns.ts) |
+| [09 · Import a wallet from JSON](videos/09-json-wallet-import.mp4) | onboarding | [Multisig-09-JSONWalletImport](../../src/multisig/campaigns/campaigns.ts) |
+| [10 · Review Plutus collateral](videos/10-plutus-script-collateral.mp4) | feature | [Multisig-10-PlutusScriptCollateral](../../src/multisig/campaigns/campaigns.ts) |
 
 ## Scene helpers (Studio only)
 
 | Composition ID | Purpose |
 |----------------|---------|
-| `Multisig-Scene-Hook` | ProductIntro hook isolation |
-| `Multisig-Scene-Beat` | ProductIntro first beat isolation |
-| `Multisig-Scene-End` | ProductIntro end card isolation |
+| `Multisig-Scene-Hook` | Shared wallet setup: hook |
+| `Multisig-Scene-Beat` | Shared wallet setup: first beat |
+| `Multisig-Scene-End` | Shared wallet setup: end card |
 
-## Review checklist (after render)
+## Export review · 8 December 2026
 
-- Legible text at 1080×1920
-- Accurate product demonstrations (mock UI matches claims in `context/multisig.md`)
-- Suitable for vertical social formats
-- Audio bed present and leveled (~0.55 peak)
+All ten local MP4s passed a full video and audio decode: **1080×1920, 30 fps, H.264 + AAC**, 19–23 seconds per film (3:38.6 total). The music beds use the existing 0.55 gain and 45-frame fades. No track was silent or clipped in the decoded peak check.
+
+The hook, three body scenes and closing action were sampled from each MP4 at phone size. Main-copy reading time was checked against the actual cut and overlap durations. The [lineup preview](videos/ten-films.png) shows one frame per export in inventory order.
+
+To compare motion without changing the subject, [watch the six-template sampler](videos/style-motion.mp4). It plays the same wallet example across six openings and their first transitions. The [matching still sheet](videos/style-sampler.png) compares settled hooks, body scenes and end cards. Film 01’s signer image comes from the current public feature showcase; see the [source and shortlist](../../context/showcase.md).

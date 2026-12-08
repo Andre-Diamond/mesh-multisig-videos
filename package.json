@@ -12,12 +12,12 @@
   },
   "dependencies": {
     "@remotion/cli": "4.0.506",
-    "@remotion/google-fonts": "4.0.506",
     "@remotion/media": "4.0.506",
     "@remotion/transitions": "4.0.506",
     "react": "19.1.1",
     "react-dom": "19.1.1",
-    "remotion": "4.0.506"
+    "remotion": "4.0.506",
+    "zod": "4.4.3"
   },
   "devDependencies": {
     "@types/react": "19.1.16",

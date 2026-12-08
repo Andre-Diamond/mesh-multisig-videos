@@ -2,21 +2,9 @@ import {mkdirSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import {films} from '../src/multisig/campaigns/catalog.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-
-const videos = [
-  ['01', 'ProductIntro', 'product-intro'],
-  ['02', 'QuorumExplainer', 'quorum-explainer'],
-  ['03', 'CreateWallet', 'create-wallet'],
-  ['04', 'InviteSigners', 'invite-signers'],
-  ['05', 'PendingTx', 'pending-tx'],
-  ['06', 'GovernanceVote', 'governance-vote'],
-  ['07', 'DRepStake', 'drep-stake'],
-  ['08', 'McpAgents', 'mcp-agents'],
-  ['09', 'GettingStarted', 'getting-started'],
-  ['10', 'ConnectMcp', 'connect-mcp'],
-];
 
 const readOption = (name) => {
   const value = process.argv.find((argument) => argument.startsWith(`--${name}=`));
@@ -34,7 +22,7 @@ const selectedNumbers = readOption('numbers')
   ? new Set(parseNumbers(readOption('numbers')))
   : null;
 
-const selected = videos.filter(([number]) =>
+const selected = Object.values(films).filter(({number}) =>
   selectedNumbers ? selectedNumbers.has(number) : true,
 );
 
@@ -42,9 +30,8 @@ if (selected.length === 0) {
   throw new Error('No videos matched --numbers filter');
 }
 
-for (const [number, slug, fileSlug] of selected) {
-  const compositionId = `Multisig-${number}-${slug}`;
-  const output = join(root, 'out', 'multisig', 'videos', `${number}-${fileSlug}.mp4`);
+for (const {id: compositionId, outName} of selected) {
+  const output = join(root, 'out', 'multisig', 'videos', `${outName}.mp4`);
   mkdirSync(dirname(output), {recursive: true});
   console.log(`Rendering ${compositionId} → ${output}`);
   const result = spawnSync(

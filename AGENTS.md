@@ -18,12 +18,15 @@ Remotion studio for Mesh Multisig social videos (feature demos, onboarding, prom
 - `src/multisig/compositions.tsx` — composition registration
 - `public/brand/` — Mesh logos
 - `public/music/` — drop `bed-01.mp3` … `bed-08.mp3` before audio preview/render
-- `scripts/render-videos.mjs` — batch render manifest (follow-up exports)
-- `out/multisig/README.md` — inventory linking composition IDs to planned outputs
+- `src/multisig/campaigns/catalog.mjs` — campaign subjects, Studio IDs and export basenames
+- `scripts/render-videos.mjs` — batch renderer using that catalog
+- `out/multisig/README.md` — inventory linking composition IDs to local exports
 
 ## Rules
 
 - Preserve composition IDs (`Multisig-NN-Slug`) and planned output filenames unless explicitly migrating
+- Choose the campaign's `preset` by subject (poster, quorum, walkthrough, briefing, MCP or field guide). Compare `Multisig/Style-Previews` in Studio before choosing. `features` overrides the preset's hook visual, progress footer and eyebrow settings.
+- Keep timing in `getCampaignTimeline`: hard cuts do not overlap; fades and wipes do. Studio scene helpers, full campaigns and music use those same durations.
 - Beats pick visuals via `visual.kind` — do not parse marketing copy to choose visuals
 - Keep hooks concise; beat labels short; details roughly two lines
 - Reuse HookScaffold, BodyScaffold, ProgressFooter, MeshEndCard
@@ -40,7 +43,7 @@ npm run typecheck
 npm run compositions
 ```
 
-Render (follow-up):
+Render:
 
 ```bash
 npm run render:multisig -- --numbers=01
