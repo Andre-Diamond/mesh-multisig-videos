@@ -40,5 +40,5 @@ export const glassPanelStyle = {
 
 export const PRODUCT_NAME = 'Mesh Multisig';
 export const SITE_URL = 'https://multisig.meshjs.dev';
-export const TAGLINE = 'Cardano treasuries, secured by multisig.';
+export const TAGLINE = `Manage your team’s wallet with ${PRODUCT_NAME}.`;
 export const CLOSING_LINE = 'Free, open-source, Cardano-native';

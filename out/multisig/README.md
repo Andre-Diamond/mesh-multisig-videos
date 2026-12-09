@@ -25,10 +25,10 @@ Each source link opens the campaign definitions, which use the [shared naming ca
 | `Multisig-Scene-Beat` | Shared wallet setup: first beat |
 | `Multisig-Scene-End` | Shared wallet setup: end card |
 
-## Export review · 8 December 2026
+## Export review · 9 December 2026
 
 All ten local MP4s passed a full video and audio decode: **1080×1920, 30 fps, H.264 + AAC**, 19–23 seconds per film (3:38.6 total). The music beds use the existing 0.55 gain and 45-frame fades. No track was silent or clipped in the decoded peak check.
 
-The hook, three body scenes and closing action were sampled from each MP4 at phone size. Main-copy reading time was checked against the actual cut and overlap durations. The [lineup preview](videos/ten-films.png) shows one frame per export in inventory order.
+The hook, three body scenes and closing action were checked for text fit and product naming in each film. Every end card reads “Manage your team’s wallet with Mesh Multisig.” The [lineup preview](videos/ten-films.png) shows one frame per export in inventory order.
 
 To compare motion without changing the subject, [watch the six-template sampler](videos/style-motion.mp4). It plays the same wallet example across six openings and their first transitions. The [matching still sheet](videos/style-sampler.png) compares settled hooks, body scenes and end cards. Film 01’s signer image comes from the current public feature showcase; see the [source and shortlist](../../context/showcase.md).

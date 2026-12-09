@@ -8,6 +8,7 @@ import {GovernanceBallot, StakeCertificate} from './visuals/GovernanceMocks';
 import type {MockProps} from './visuals/MockStage';
 import {HeroMark, InviteLink, SignerList, WalletSetup} from './visuals/WalletMocks';
 import {DocumentRecord, TaskPayout, TokenFlow} from './visuals/RecordMocks';
+import {TokenFlowCapture} from './visuals/TokenFlowCapture';
 import {NotificationPrefs, VoteRecord, WalletImport} from './visuals/AccountMocks';
 import {PoolDelegation, TreasuryChat, ScriptCollateral} from './visuals/TreasuryMocks';
 
@@ -38,6 +39,7 @@ const visualRegistry: Record<CampaignVisualKind, React.FC<MockProps>> = {
   'document-record': DocumentRecord,
   'task-payout': TaskPayout,
   'token-flow': TokenFlow,
+  'token-flow-capture': TokenFlowCapture,
   'notification-prefs': NotificationPrefs,
   'vote-record': VoteRecord,
   'wallet-import': WalletImport,

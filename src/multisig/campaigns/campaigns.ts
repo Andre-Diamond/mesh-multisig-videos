@@ -10,7 +10,7 @@ const exhibit = (example: CampaignVisual) =>
 
 const agreement = exhibit({kind: 'document-record', badge: 'Print agreement', rows: ['Version 1', 'Delivery: 12 June', 'Approved']});
 const jobs = exhibit({kind: 'task-payout', badge: 'Print shop', rows: ['Illustration', '40 ada', 'Lettering', '25 ada']});
-const transfer = exhibit({kind: 'token-flow', badge: 'Poster delivery', rows: ['Treasury', 'Print shop', '60 ada']});
+const transfer = exhibit({kind: 'token-flow-capture'});
 const alerts = exhibit({kind: 'notification-prefs', badge: 'Design fund', rows: ['Carol', 'carol@example.org']});
 const record = exhibit({kind: 'vote-record', badge: 'Example DRep', rows: ['Translation grant', 'The budget covers three languages.'], vote: 'Yes'});
 const pool = exhibit({kind: 'pool-delegation', badge: 'Cedar Pool', rows: ['CEDAR']});
@@ -26,8 +26,8 @@ const campaigns = [
       hook: 'Three teammates. Two signatures.',
       support: 'Choose who can spend from one shared wallet.',
       beats: [
-        {label: 'Name the wallet', detail: 'Connect your Cardano wallet and give the team treasury a name.',
-          visual: {kind: 'wallet-setup', badge: 'New multisig', rows: ['Wallet name', 'Studio fund']}},
+        {label: 'Name the wallet', detail: 'Connect your own Cardano wallet, then name your team’s shared wallet.',
+          visual: {kind: 'wallet-setup', badge: 'New Mesh Multisig wallet', rows: ['Wallet name', 'Studio fund']}},
         {label: 'Invite the signers', detail: 'Share the setup link. Each teammate joins with their own wallet.',
           visual: {kind: 'signers-preview', badge: 'Studio fund'}},
         {label: 'Choose any two', detail: 'Check the names and save the rule. No one can spend alone.',
@@ -70,15 +70,15 @@ const campaigns = [
   },
   {
     ...films.history, category: 'promo', audio: 'bed-04.mp3', preset: 'promo-split',
-    masthead: 'Token flow', features: {showHookVisual: false},
+    masthead: 'Token flow', hookVisual: {kind: 'token-flow-capture'},
     copy: {
       eyebrow: 'Transaction history',
-      hook: 'Where did those tokens go?',
-      support: 'Trace a payment after it lands on-chain.',
+      hook: 'Where did those 10 ada go?',
+      support: 'Follow one on-chain payment in Mesh Multisig.',
       beats: [
-        {label: 'Find the transfer', detail: 'Step through the treasury timeline to the poster payment.', visual: transfer('first')},
-        {label: 'Follow the line', detail: 'Start at the treasury and trace the payment to its recipient.', visual: transfer('second')},
-        {label: 'Read the amount', detail: 'The print shop received 60 ada in this preprod example.', visual: transfer('result')},
+        {label: 'Start with the input', detail: 'The shared wallet supplied 10 ada. Only part of it went to the recipient.', visual: transfer('first')},
+        {label: 'Follow the payment', detail: 'The upper branch shows 5 ada sent to an external address.', visual: transfer('second')},
+        {label: 'Account for the rest', detail: '4.822355 ada came back as change. The network fee was 0.177645 ada.', visual: transfer('result')},
       ],
       cta: 'Try the Features demo', ctaPath: '/features',
     },
@@ -147,12 +147,12 @@ const campaigns = [
     ...films.import, category: 'onboarding', audio: 'bed-01.mp3', preset: 'onboarding',
     copy: {
       eyebrow: 'Import a wallet',
-      hook: 'Already have a multisig?',
-      support: 'Bring the same wallet into Mesh with its JSON backup.',
+      hook: 'Already have a Mesh Multisig wallet?',
+      support: 'Import your existing wallet from its JSON backup.',
       beats: [
         {label: 'Choose Upload JSON', detail: 'Connect your wallet. Select the backup exported by Mesh Multisig.', visual: backup('first')},
         {label: 'Review the backup', detail: 'Check the wallet details before you confirm the import.', visual: backup('second')},
-        {label: 'Open the existing wallet', detail: 'The library fund is now in Mesh. Its ada stays put.', visual: backup('result')},
+        {label: 'Open the existing wallet', detail: 'Open the library fund in Mesh Multisig. Its ada stays put.', visual: backup('result')},
       ],
       cta: 'Import your wallet', ctaPath: '/wallets/import-wallet',
     },

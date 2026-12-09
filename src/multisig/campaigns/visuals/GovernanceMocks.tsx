@@ -53,7 +53,7 @@ export const StakeCertificate: React.FC<MockProps> = ({beat}) => {
         {visual?.badge ?? 'Cardano certificate'}
       </Title>
       <div style={{marginTop: 24, borderTop: `3px double ${theme.glassBorder}`, paddingTop: 20}}>
-        <Label color={theme.muted}>{visual?.rows?.[0] ?? 'Multisig treasury'}</Label>
+        <Label color={theme.muted}>{visual?.rows?.[0] ?? 'Mesh Multisig wallet'}</Label>
         {visual?.rows?.[1] && <strong style={{display: 'block', marginTop: 6, fontSize: text.body}}>{visual.rows[1]}</strong>}
       </div>
     </Stage>

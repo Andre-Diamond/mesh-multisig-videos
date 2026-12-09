@@ -6,6 +6,8 @@ The shot uses [a local PNG](../public/showcase/signers-preview.png) of the actua
 
 **Capture recipe.** At product revision `587a627db21198ef6b3a7d84a5c3043a7dad9063`, render `SignersPreview` on its own, in dark mode, with the product's Tailwind config, globals, Geist Sans, original `Badge`, avatars and icons. At 280 CSS px wide, capture the three-row group plus 6 CSS px on each side at 4× device scale (258 × 187 CSS px → 1032 × 748 PNG). This cuts the faux window bar and margins, not the handles, short addresses or status badges. No labels were replaced or painted onto the pixels. Remotion loads the local still; it needs neither the product checkout nor a network connection to retrieve it.
 
+**Used: film 04, Token Flow History.** The [991 × 298 transaction diagram](../public/showcase/token-flow-history.png) was supplied for this film. The hook shows it in full. Three beats enlarge the input, the external payment, and finally the change and network fee. The figures come from the image; no names, addresses or network designation were inferred.
+
 ## Nine historical candidates
 
 Source: [`MeshJS/multisig` → `public/features` at `f35a5472461c1efabf29e341ca9bf201c07fc1a5`](https://github.com/MeshJS/multisig/tree/f35a5472461c1efabf29e341ca9bf201c07fc1a5/public/features). Each original PNG was extracted with binary `git show` into a temporary directory and inspected. None is shipped as a current screen:
@@ -15,7 +17,7 @@ Source: [`MeshJS/multisig` → `public/features` at `f35a5472461c1efabf29e341ca9
 - `multi-wallets.png` (1190 × 1244) — “Fund13 Colab on DevKit,” “Mesh Account” and “Multisig Platform” are existing wallets. None is 01's Studio fund or 09's Library fund; the list does not show importing a JSON backup.
 - `new-tx.png` (1728 × 1540) — a 123 ADA recipient form with a description and metadata. No Done tasks, combined payout preview, script input or separate collateral, so it would misrepresent 03 or 10.
 - `pending-tx.png` (1482 × 860) — dated “Oct expenses” and “Pay contributor” cards show sends and co-signer responses. Neither is the unsigned transaction linked to both of 03's tasks, nor does either show which inputs remain free for 08.
-- `all-tx.png` (1226 × 716) — a recent-transactions table including DRep registration and a contributor payment. It has amounts and signers but no token-flow path, print shop or 60 ADA transfer for 04.
+- `all-tx.png` (1226 × 716) — a recent-transactions table including DRep registration and a contributor payment. It does not show film 04’s transaction graph.
 - `proposals.png` (1804 × 670) — a wide proposal directory with a Japanese “Ikigai” abstract and an Info action. It is not a representative's recorded Yes vote on a translation grant or its rationale (06).
 - `register-drep.png` (552 × 352) — an already registered DRep with a “Retire DRep” action. Registration is neither a voting record (06) nor a pool delegation certificate (07).
 - `chat.png` (1456 × 840) — an ordinary conversation between Jingles and Felix. It is not an MCP client reading free wallet outputs (08).
@@ -23,4 +25,4 @@ Source: [`MeshJS/multisig` → `public/features` at `f35a5472461c1efabf29e341ca9
 ## Other current public previews
 
 - **Staking (07):** [`StakingPreview`](https://github.com/MeshJS/multisig/blob/587a627db21198ef6b3a7d84a5c3043a7dad9063/src/components/pages/homepage/previews.tsx) already shows delegation to **[MESH] Mesh Stake Pool**, an example APY, rewards and a withdrawal control. It does not show choosing Cedar Pool or reviewing an unsubmitted certificate. Keep the Cedar Pool illustration; do not use the already-delegated rewards card.
-- **Token flow (04):** the [public interactive demo](https://github.com/MeshJS/multisig/blob/587a627db21198ef6b3a7d84a5c3043a7dad9063/src/components/pages/homepage/token-flow-demo.tsx) really does step through a preprod multisig's transactions and trace assets. It labels known parties “Team Multisig,” “Funding Wallet” and “Recipient” and fetches changing transaction data. It is a good interaction reference and CTA, but not evidence of the film's particular 60 ADA poster payment. Keep the deterministic treasury → print shop example; do not freeze an unrelated live transfer or substitute the historical table.
+- **Token flow (04):** the [public interactive demo](https://github.com/MeshJS/multisig/blob/587a627db21198ef6b3a7d84a5c3043a7dad9063/src/components/pages/homepage/token-flow-demo.tsx) lets viewers explore transactions on preprod. It is the end-card destination, not the source of the supplied screenshot.

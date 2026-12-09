@@ -4,8 +4,8 @@ Use this file as the authority for product claims in Remotion campaigns. For the
 
 ## Naming
 
-- Product name in end cards and social: **Mesh Multisig**
-- In-app chrome may say “Multisig Platform”; prefer **Mesh Multisig** in videos
+- Use **Mesh Multisig** wherever video copy names the product, including mock UI, hooks and end cards. Use *shared wallet* when describing the wallet itself. Keep literal URLs and API identifiers unchanged.
+- Describe the example funds as the team’s wallet or the DAO’s treasury. The films are not about Cardano’s protocol treasury.
 - Parent: built **by Mesh** (MeshJS)
 - Site: https://multisig.meshjs.dev
 - Twitter: @meshsdk
@@ -27,7 +27,7 @@ Use this file as the authority for product claims in Remotion campaigns. For the
 1. **Shared wallet:** [Getting Started](https://github.com/MeshJS/multisig/blob/preprod/src/data/getting-started.ts). Each signer connects their own wallet. End with a named treasury configured for any two of Alice, Bob and Carol.
 2. **Document sign-off:** [Sign-Off MVP](https://github.com/MeshJS/multisig/blob/preprod/vault/features/Document%20Sign-Off%20MVP.md). Changing a delivery date creates a new version with zero approvals. Verify the original version's JSON proof at `/verify`, without a wallet. This is off-chain.
 3. **Task payouts:** [board and payout states](https://github.com/MeshJS/multisig/blob/preprod/src/components/pages/wallet/tasks/README.md). Select two Done tasks with recipients; confirming their combined preview leaves a linked transaction awaiting signatures, not two paid tasks.
-4. **Token flow:** [Features timeline](https://github.com/MeshJS/multisig/blob/preprod/src/components/pages/homepage/token-flow-demo.tsx). Trace one past transfer from source to destination. The public interactive demo uses preprod; the video illustrates it and does not fetch chain data.
+4. **Token flow:** Trace the transaction in the [supplied flow diagram](../public/showcase/token-flow-history.png): a 10 ada input, a 5 ada payment, 4.822355 ada in change and a 0.177645 ada network fee. The film uses the still, not live chain data. The [public Features demo](https://github.com/MeshJS/multisig/blob/preprod/src/components/pages/homepage/token-flow-demo.tsx) uses preprod; the screenshot itself does not identify a network.
 5. **Notifications:** [notification settings](https://github.com/MeshJS/multisig/blob/preprod/vault/features/Email%20Notification%20Center.md). After email verification, each signer can opt in per wallet and distinguish transaction requests from signable payloads. End on saved settings, not guaranteed delivery.
 6. **Voting record:** [public DRep explorer](https://github.com/MeshJS/multisig/blob/preprod/vault/features/DRep%20Vote%20History%20Explorer.md). Find a representative's recorded vote without a connected wallet. Show a labeled example of an available rationale; not every vote has one.
 7. **Staking:** [staking feature](https://github.com/MeshJS/multisig/blob/preprod/src/components/pages/homepage/features/index.tsx). A delegation certificate identifies the pool. Reviewing a certificate is not submitting it, transferring the treasury balance or guaranteeing rewards.
@@ -46,4 +46,4 @@ The [social video brief](https://github.com/MeshJS/multisig/blob/preprod/vault/f
 
 ## CTAs
 
-Prefer short actions: Secure your treasury, Create a multisig wallet, Connect via MCP, Invite your team, Explore governance.
+Prefer short actions: Secure your team’s funds, Create a shared wallet, Connect via MCP, Invite your team, Explore governance.

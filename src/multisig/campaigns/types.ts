@@ -24,6 +24,7 @@ export type CampaignVisualKind =
   | 'document-record'
   | 'task-payout'
   | 'token-flow'
+  | 'token-flow-capture'
   | 'notification-prefs'
   | 'vote-record'
   | 'pool-delegation'
