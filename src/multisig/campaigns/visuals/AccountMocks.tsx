@@ -88,9 +88,12 @@ export const VoteRecord: React.FC<MockProps> = ({beat}) => {
       </div>
     </> : <>
       <div><Label color={theme.muted}>Vote History</Label><Title style={{marginTop: 8}}>{drep}</Title></div>
-      <div style={{...spread, alignItems: 'baseline', borderTop: `2px solid ${theme.glassBorder}`, paddingTop: 20}}>
-        <strong style={{fontSize: text.body, flex: 1}}><span style={phase === 'second' ? finding : undefined}>{proposal}</span></strong>
-        <span style={{background: theme.glass, border: `2px solid ${theme.glassBorder}`, padding: '7px 16px', borderRadius: 12, fontWeight: 800, fontSize: text.body}}>{vote}</span>
+      <div style={{display: 'grid', gap: 8, borderTop: `2px solid ${theme.glassBorder}`, paddingTop: 20}}>
+        {visual?.actionType && <Label color={theme.muted}>{visual.actionType}</Label>}
+        <div style={{...spread, alignItems: 'baseline'}}>
+          <strong style={{fontSize: text.body, flex: 1}}><span style={phase === 'second' ? finding : undefined}>{proposal}</span></strong>
+          <span style={{background: theme.glass, border: `2px solid ${theme.glassBorder}`, padding: '7px 16px', borderRadius: 12, fontWeight: 800, fontSize: text.body}}>{vote}</span>
+        </div>
       </div>
       {phase === 'result' && <div style={{borderLeft: `4px solid ${theme.muted}`, background: theme.glass, padding: '16px 22px'}}>
         <Label color={theme.muted}><span style={finding}>Published rationale</span></Label>

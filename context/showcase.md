@@ -6,7 +6,7 @@ The shot uses [a local PNG](../public/showcase/signers-preview.png) of the actua
 
 **Capture recipe.** At product revision `587a627db21198ef6b3a7d84a5c3043a7dad9063`, render `SignersPreview` on its own, in dark mode, with the product's Tailwind config, globals, Geist Sans, original `Badge`, avatars and icons. At 280 CSS px wide, capture the three-row group plus 6 CSS px on each side at 4× device scale (258 × 187 CSS px → 1032 × 748 PNG). This cuts the faux window bar and margins, not the handles, short addresses or status badges. No labels were replaced or painted onto the pixels. Remotion loads the local still; it needs neither the product checkout nor a network connection to retrieve it.
 
-**Used: film 04, Token Flow History.** The [991 × 298 transaction diagram](../public/showcase/token-flow-history.png) was supplied for this film. The hook shows it in full. Three beats enlarge the input, the external payment, and finally the change and network fee. The figures come from the image; no names, addresses or network designation were inferred.
+**Used: film 04, Token Flow History.** The [991 × 298 transaction diagram](../public/showcase/token-flow-history.png) was supplied for this film. The hook shows it in full; step 1 enlarges the wallet input. Steps 2 and 3 share one crop that keeps the transaction, both output addresses and the network fee connected. Step 2 outlines the external payment; step 3 outlines the change returning to the wallet, then the fee. The figures come from the image; no names, addresses or network designation were inferred.
 
 ## Nine historical candidates
 
@@ -18,7 +18,7 @@ Source: [`MeshJS/multisig` → `public/features` at `f35a5472461c1efabf29e341ca9
 - `new-tx.png` (1728 × 1540) — a 123 ADA recipient form with a description and metadata. No Done tasks, combined payout preview, script input or separate collateral, so it would misrepresent 03 or 10.
 - `pending-tx.png` (1482 × 860) — dated “Oct expenses” and “Pay contributor” cards show sends and co-signer responses. Neither is the unsigned transaction linked to both of 03's tasks, nor does either show which inputs remain free for 08.
 - `all-tx.png` (1226 × 716) — a recent-transactions table including DRep registration and a contributor payment. It does not show film 04’s transaction graph.
-- `proposals.png` (1804 × 670) — a wide proposal directory with a Japanese “Ikigai” abstract and an Info action. It is not a representative's recorded Yes vote on a translation grant or its rationale (06).
+- `proposals.png` (1804 × 670) — a wide proposal directory with a Japanese “Ikigai” abstract and an Info action. Film 06 uses a fictional Info action about publishing a quarterly voting summary. The directory shows neither a representative’s vote nor its rationale.
 - `register-drep.png` (552 × 352) — an already registered DRep with a “Retire DRep” action. Registration is neither a voting record (06) nor a pool delegation certificate (07).
 - `chat.png` (1456 × 840) — an ordinary conversation between Jingles and Felix. It is not an MCP client reading free wallet outputs (08).
 

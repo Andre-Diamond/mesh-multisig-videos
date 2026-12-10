@@ -12,7 +12,10 @@ const agreement = exhibit({kind: 'document-record', badge: 'Print agreement', ro
 const jobs = exhibit({kind: 'task-payout', badge: 'Print shop', rows: ['Illustration', '40 ada', 'Lettering', '25 ada']});
 const transfer = exhibit({kind: 'token-flow-capture'});
 const alerts = exhibit({kind: 'notification-prefs', badge: 'Design fund', rows: ['Carol', 'carol@example.org']});
-const record = exhibit({kind: 'vote-record', badge: 'Example DRep', rows: ['Translation grant', 'The budget covers three languages.'], vote: 'Yes'});
+const record = exhibit({
+  kind: 'vote-record', badge: 'Example DRep', actionType: 'Info Action', vote: 'Yes',
+  rows: ['Quarterly voting summary', 'One list would make recent decisions easier to find.'],
+});
 const pool = exhibit({kind: 'pool-delegation', badge: 'Cedar Pool', rows: ['CEDAR']});
 const chat = exhibit({kind: 'treasury-chat', badge: 'Travel fund', rows: ['How much ada is free?', '30 ada', '70 ada']});
 const backup = exhibit({kind: 'wallet-import', badge: 'Library fund', rows: ['library-fund.json']});
@@ -78,7 +81,7 @@ const campaigns = [
       beats: [
         {label: 'Start with the input', detail: 'The shared wallet supplied 10 ada. Only part of it went to the recipient.', visual: transfer('first')},
         {label: 'Follow the payment', detail: 'The upper branch shows 5 ada sent to an external address.', visual: transfer('second')},
-        {label: 'Account for the rest', detail: '4.822355 ada came back as change. The network fee was 0.177645 ada.', visual: transfer('result')},
+        {label: 'Follow the change', detail: '4.822355 ada went back to the shared wallet. The network fee was 0.177645 ada.', visual: transfer('result')},
       ],
       cta: 'Try the Features demo', ctaPath: '/features',
     },
@@ -107,7 +110,7 @@ const campaigns = [
       support: 'Look up a Cardano representative’s voting record. No wallet needed.',
       beats: [
         {label: 'Find your representative', detail: 'Open the DRep explorer and select a representative.', visual: record('first')},
-        {label: 'Find the proposal', detail: 'In this example, the representative voted Yes on a translation grant.', visual: record('second')},
+        {label: 'Find the proposal', detail: 'A non-binding poll asks: should we publish a quarterly voting summary?', visual: record('second')},
         {label: 'Read the reason', detail: 'Some votes include a written rationale. Open it alongside the vote.', visual: record('result')},
       ],
       cta: 'Explore DRep votes', ctaPath: '/governance/drep',

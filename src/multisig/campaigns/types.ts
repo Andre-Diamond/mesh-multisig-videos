@@ -40,6 +40,7 @@ export type CampaignVisual = {
   /** Collected vs required signatures on this transaction (not roster size). */
   quorum?: {signed: number; total: number};
   amount?: string;
+  actionType?: string;
   vote?: 'Yes' | 'No' | 'Abstain';
 };
 
