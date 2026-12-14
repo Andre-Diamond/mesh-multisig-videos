@@ -32,8 +32,8 @@ Ten campaigns live in [campaigns.ts](src/multisig/campaigns/campaigns.ts). Studi
 | `Multisig-06-DRepVotingRecord` | feature | Read a DRep’s voting record |
 | `Multisig-07-TreasuryStaking` | feature | Delegate treasury stake |
 | `Multisig-08-MCPAvailableFunds` | promo | Ask what’s available to spend |
-| `Multisig-09-JSONWalletImport` | onboarding | Import a wallet from JSON |
-| `Multisig-10-PlutusScriptCollateral` | feature | Review Plutus collateral |
+| `Multisig-09-OnchainWalletDiscovery` | onboarding | Register and discover on-chain |
+| `Multisig-10-CBORWalletImport` | onboarding | Import a wallet from CBOR |
 
 The `Scenes-SharedWalletSetup` folder previews film 01’s hook, first beat and end card. The helper IDs remain `Multisig-Scene-Hook`, `Multisig-Scene-Beat`, and `Multisig-Scene-End`.
 

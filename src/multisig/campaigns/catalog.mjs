@@ -15,6 +15,6 @@ export const films = {
   votes: film('06', 'DRep Voting Record'),
   staking: film('07', 'Treasury Staking'),
   chat: film('08', 'MCP Available Funds'),
-  import: film('09', 'JSON Wallet Import'),
-  collateral: film('10', 'Plutus Script Collateral'),
+  discovery: film('09', 'Onchain Wallet Discovery'),
+  cborImport: film('10', 'CBOR Wallet Import'),
 };

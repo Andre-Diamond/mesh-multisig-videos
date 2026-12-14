@@ -9,8 +9,8 @@ import type {MockProps} from './visuals/MockStage';
 import {HeroMark, InviteLink, SignerList, WalletSetup} from './visuals/WalletMocks';
 import {DocumentRecord, TaskPayout, TokenFlow} from './visuals/RecordMocks';
 import {TokenFlowCapture} from './visuals/TokenFlowCapture';
-import {NotificationPrefs, VoteRecord, WalletImport} from './visuals/AccountMocks';
-import {PoolDelegation, TreasuryChat, ScriptCollateral} from './visuals/TreasuryMocks';
+import {NotificationPrefs, VoteRecord, OnchainDiscovery, CborImport} from './visuals/AccountMocks';
+import {PoolDelegation, TreasuryChat} from './visuals/TreasuryMocks';
 
 // Product's public SignersPreview, cropped before export. See context/showcase.md.
 const SignersPreview: React.FC<MockProps> = ({beat}) => (
@@ -42,10 +42,10 @@ const visualRegistry: Record<CampaignVisualKind, React.FC<MockProps>> = {
   'token-flow-capture': TokenFlowCapture,
   'notification-prefs': NotificationPrefs,
   'vote-record': VoteRecord,
-  'wallet-import': WalletImport,
+  'onchain-discovery': OnchainDiscovery,
+  'cbor-import': CborImport,
   'pool-delegation': PoolDelegation,
   'treasury-chat': TreasuryChat,
-  'script-collateral': ScriptCollateral,
 };
 
 export const CampaignVisual: React.FC<MockProps & {kind: CampaignVisualKind}> = ({kind, beat}) => {

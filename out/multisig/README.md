@@ -14,8 +14,8 @@ Each source link opens the campaign definitions, which use the [shared naming ca
 | [06 · Read a DRep’s voting record](videos/06-drep-voting-record.mp4) | feature | [Multisig-06-DRepVotingRecord](../../src/multisig/campaigns/campaigns.ts) |
 | [07 · Delegate treasury stake](videos/07-treasury-staking.mp4) | feature | [Multisig-07-TreasuryStaking](../../src/multisig/campaigns/campaigns.ts) |
 | [08 · Ask what’s available to spend](videos/08-mcp-available-funds.mp4) | promo | [Multisig-08-MCPAvailableFunds](../../src/multisig/campaigns/campaigns.ts) |
-| [09 · Import a wallet from JSON](videos/09-json-wallet-import.mp4) | onboarding | [Multisig-09-JSONWalletImport](../../src/multisig/campaigns/campaigns.ts) |
-| [10 · Review Plutus collateral](videos/10-plutus-script-collateral.mp4) | feature | [Multisig-10-PlutusScriptCollateral](../../src/multisig/campaigns/campaigns.ts) |
+| [09 · Register and discover on-chain](videos/09-onchain-wallet-discovery.mp4) | onboarding | [Multisig-09-OnchainWalletDiscovery](../../src/multisig/campaigns/campaigns.ts) |
+| [10 · Import a wallet from CBOR](videos/10-cbor-wallet-import.mp4) | onboarding | [Multisig-10-CBORWalletImport](../../src/multisig/campaigns/campaigns.ts) |
 
 ## Scene helpers (Studio only)
 

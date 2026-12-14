@@ -105,51 +105,122 @@ export const VoteRecord: React.FC<MockProps> = ({beat}) => {
   </Stage>;
 };
 
-const importSteps = {first: 'Source', second: 'Review', result: 'Ready'} as const;
-
-export const WalletImport: React.FC<MockProps> = ({beat}) => {
+export const CborImport: React.FC<MockProps> = ({beat}) => {
   const visual = beat?.visual;
   const phase = visual?.phase ?? 'first';
-  const wallet = visual?.badge ?? 'Workshop treasury';
-  const [filename = 'workshop.json'] = visual?.rows ?? [];
-  return <Stage name="Import Wallet wizard" style={stack}>
-    <div style={row}><Glyph name="wallet" size={46}/><Title>Import Wallet</Title></div>
-    <div style={{display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 12}}>
-      {Object.values(importSteps).map(step => {
-        const active = step === importSteps[phase];
-        return <div key={step} style={{borderTop: `6px solid ${active ? theme.ink : theme.glassBorder}`, paddingTop: 9}}>
-          <Label color={active ? theme.white : theme.muted}>{step}</Label>
-        </div>;
-      })}
-    </div>
-    {phase === 'first' && <div style={{...stack, gap: 16}}>
-      <div style={{...spread, padding: '14px 20px', border: `3px solid ${theme.muted}`, background: theme.bg, borderRadius: 16}}>
-        <strong style={{fontSize: text.body}}>Upload JSON</strong>
-        <svg aria-hidden width="36" height="24" viewBox="0 0 36 24">
-          <path d="m4 5 14 14L32 5" fill="none" stroke={theme.muted} strokeWidth="4"/>
-        </svg>
+  const wallet = visual?.badge ?? 'Studio fund';
+  const [policy = 'atLeast', required = '2', total = '3'] = visual?.rows ?? [];
+
+  if (phase === 'first') {
+    return <Stage name="Paste CBOR" style={stack}>
+      <div style={{...row, color: theme.muted}}>
+        <Glyph name="link" size={44}/><Label>Import · Paste CBOR</Label>
       </div>
-      <div style={{...row, padding: '18px 20px', borderRadius: 16, background: theme.glass}}>
-        <svg aria-hidden width="52" height="62" viewBox="0 0 52 62" fill="none" stroke={theme.muted} strokeWidth="3"
-          strokeLinejoin="round" style={{flexShrink: 0}}>
-          <path d="M5 2h27l15 15v43H5z M32 2v16h15 M20 28l-8 9 8 9m11-18 8 9-8 9"/>
-        </svg>
-        <div><Label color={theme.muted}>Backup file</Label><strong style={{fontSize: text.body}}>{filename}</strong></div>
-      </div>
-    </div>}
-    {phase === 'second' && <>
-      <div><Label color={theme.muted}>Wallet info</Label><Title style={{marginTop: 8}}>{wallet}</Title></div>
-      <div style={{...spread, borderTop: `2px solid ${theme.glassBorder}`, paddingTop: 18, flexWrap: 'wrap'}}>
-        <Label color={theme.muted}>JSON backup file</Label>
-        <span style={{padding: '10px 18px', borderRadius: 12, background: theme.ink, color: theme.bg, fontSize: text.label}}>Import wallet</span>
-      </div>
-    </>}
-    {phase === 'result' && <>
-      <CheckLabel>Wallet imported</CheckLabel>
       <Title>{wallet}</Title>
-      <div style={{...spread, borderTop: `2px solid ${theme.glassBorder}`, paddingTop: 18}}>
-        <Label>Go to Wallet</Label><span aria-hidden style={{fontSize: text.body}}>→</span>
+      <div style={{...stack, gap: 14, padding: 22, borderRadius: 16, background: theme.glass}}>
+        <Label color={theme.muted}>Script CBOR (hex)</Label>
+        <strong style={{fontSize: text.body, fontFamily: 'ui-monospace, monospace', letterSpacing: '-0.02em'}}>
+          8201…
+        </strong>
+        <Label color={theme.muted}>Decoded · {policy} · {required} of {total}</Label>
       </div>
-    </>}
+      <div style={{
+        padding: '18px 22px', borderRadius: 16, textAlign: 'center',
+        background: theme.ink, color: theme.bg, fontWeight: 800, fontSize: text.body,
+      }}>Continue</div>
+    </Stage>;
+  }
+
+  if (phase === 'second') {
+    return <Stage name="List the signers" style={stack}>
+      <Label color={theme.muted}>One address per line</Label>
+      <Title>Match every key hash</Title>
+      <div style={{...stack, gap: 12, padding: 22, borderRadius: 16, background: theme.glass}}>
+        {['Alice · stake1…', 'Bob · stake1…', 'Carol · stake1…'].slice(0, Number(total) || 3).map((line) => (
+          <div key={line} style={spread}>
+            <Label>{line}</Label>
+            <CheckLabel>ok</CheckLabel>
+          </div>
+        ))}
+      </div>
+      <Label color={theme.muted}>Your connected stake address must be listed.</Label>
+    </Stage>;
+  }
+
+  return <Stage name="Review & import" style={stack}>
+    <div style={{...row, color: theme.muted}}>
+      <Glyph name="wallet" size={44}/><Label>Import wallet</Label>
+    </div>
+    <Title>{wallet}</Title>
+    <div style={{...stack, gap: 14, padding: 22, borderRadius: 16, background: theme.glass}}>
+      <Label color={theme.muted}>Signing policy</Label>
+      <strong style={{fontSize: text.body}}>{required} of {total} must approve</strong>
+      <CheckLabel>Script hash matches</CheckLabel>
+    </div>
+    <div style={{
+      padding: '18px 22px', borderRadius: 16, textAlign: 'center',
+      background: theme.ink, color: theme.bg, fontWeight: 800, fontSize: text.body,
+    }}>Import</div>
+    <Label color={theme.muted}>Reconstructs the script. No funds move.</Label>
+  </Stage>;
+};
+
+export const OnchainDiscovery: React.FC<MockProps> = ({beat}) => {
+  const visual = beat?.visual;
+  const phase = visual?.phase ?? 'first';
+  const wallet = visual?.badge ?? 'Studio fund';
+  const [label = '1854', signer = 'Alice'] = visual?.rows ?? [];
+
+  if (phase === 'first') {
+    return <Stage name="Register Wallet" style={stack}>
+      <div style={{...row, color: theme.muted}}>
+        <Glyph name="wallet" size={44}/><Label>Wallet Info</Label>
+      </div>
+      <Title>{wallet}</Title>
+      <div style={{...stack, gap: 14, padding: 22, borderRadius: 16, background: theme.glass}}>
+        <Label color={theme.muted}>CIP-0146 · label {label}</Label>
+        <strong style={{fontSize: text.body}}>Metadata preview</strong>
+        <Label color={theme.muted}>Participants by key hash</Label>
+      </div>
+      <div style={{
+        padding: '18px 22px', borderRadius: 16, textAlign: 'center',
+        background: theme.ink, color: theme.bg, fontWeight: 800, fontSize: text.body,
+      }}>Register Wallet</div>
+    </Stage>;
+  }
+
+  if (phase === 'second') {
+    return <Stage name="Registration pending" style={stack}>
+      <Label color={theme.amber}>Awaiting signatures</Label>
+      <Title>CIP-0146 wallet registration</Title>
+      <div style={{...stack, gap: 12, padding: 22, borderRadius: 16, background: theme.glass}}>
+        <Label color={theme.muted}>Pending transaction</Label>
+        <strong style={{fontSize: text.body}}>{wallet}</strong>
+        <Label>Self-spend · metadata label {label}</Label>
+      </div>
+      <div style={{...spread, flexWrap: 'wrap'}}>
+        <Label color={theme.muted}>Review pending transactions</Label>
+        <span aria-hidden style={{fontSize: text.body}}>→</span>
+      </div>
+    </Stage>;
+  }
+
+  return <Stage name="Discover on-chain" style={stack}>
+    <div style={{...row, color: theme.muted}}>
+      <Glyph name="link" size={44}/><Label>Import · Discover on-chain</Label>
+    </div>
+    <Title>Discover registered wallets</Title>
+    <div style={{...stack, gap: 14, padding: 22, borderRadius: 16, background: theme.glass}}>
+      <div style={{...spread, flexWrap: 'wrap'}}>
+        <strong style={{fontSize: text.body}}>{wallet}</strong>
+        <CheckLabel>match</CheckLabel>
+      </div>
+      <Label color={theme.muted}>Includes {signer} · same on-chain address</Label>
+    </div>
+    <div style={{
+      padding: '18px 22px', borderRadius: 16, textAlign: 'center',
+      background: theme.ink, color: theme.bg, fontWeight: 800, fontSize: text.body,
+    }}>Import</div>
+    <Label color={theme.muted}>No funds move.</Label>
   </Stage>;
 };

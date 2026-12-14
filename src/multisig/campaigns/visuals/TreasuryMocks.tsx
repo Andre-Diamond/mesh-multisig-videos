@@ -135,33 +135,3 @@ export const TreasuryChat: React.FC<MockProps> = ({beat}) => {
   </Stage>;
 };
 
-const ExposureRow: React.FC<{label: string; value: string; atRisk?: boolean}> = ({label, value, atRisk}) => (
-  <div style={{
-    display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: '6px 16px',
-    borderLeft: `5px solid ${atRisk ? theme.amber : theme.mutedDim}`, padding: '14px 20px',
-    background: theme.glass, borderRadius: '0 12px 12px 0',
-  }}>
-    <Label color={atRisk ? theme.amber : theme.muted}>{label}</Label>
-    <strong style={{fontSize: text.body, fontVariantNumeric: 'tabular-nums'}}>{value}</strong>
-  </div>
-);
-
-export const ScriptCollateral: React.FC<MockProps> = ({beat}) => {
-  const visual = beat?.visual;
-  const phase = visual?.phase ?? 'first';
-  const [payment = '12 ada', maxCollateral = '5 ada', signer = 'Alice'] = visual?.rows ?? [];
-
-  return <Stage name="Plutus script spend review">
-    <Label color={theme.muted}>Preprod example · Plutus spend</Label>
-    <Title style={{marginTop: 10}}>{visual?.badge ?? 'Script spend'}</Title>
-    <div style={{display: 'grid', gap: 12, marginTop: 22}}>
-      {phase !== 'second' && <ExposureRow label="Recipient payment" value={payment}/>}
-      {phase === 'second' && <>
-        <Label color={theme.muted}>Separate ada-only collateral input</Label>
-        <ExposureRow label="Signer / owner" value={signer}/>
-      </>}
-      {phase !== 'first' && <ExposureRow label="Maximum collateral at risk" value={maxCollateral} atRisk/>}
-      {phase === 'result' && <Label color={theme.amber}>At risk if script validation fails on-chain.</Label>}
-    </div>
-  </Stage>;
-};

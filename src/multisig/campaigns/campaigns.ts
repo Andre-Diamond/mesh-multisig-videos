@@ -22,8 +22,8 @@ const pool = exhibit({
   rows: ['CEDAR', '₳ 12.4M', '42%', '2.1%'],
 });
 const chat = exhibit({kind: 'treasury-chat', badge: 'Travel fund', rows: ['How much ada is free?', '30 ada', '70 ada']});
-const backup = exhibit({kind: 'wallet-import', badge: 'Library fund', rows: ['library-fund.json']});
-const script = exhibit({kind: 'script-collateral', badge: 'Script spend', rows: ['20 ada', '5 ada', 'Alice']});
+const discovery = exhibit({kind: 'onchain-discovery', badge: 'Studio fund', rows: ['1854', 'Alice']});
+const cbor = exhibit({kind: 'cbor-import', badge: 'Studio fund', rows: ['atLeast', '2', '3']});
 
 const campaigns = [
   {
@@ -81,7 +81,7 @@ const campaigns = [
     copy: {
       eyebrow: 'Transaction history',
       hook: 'Where did those 10 ada go?',
-      support: 'Follow one on-chain payment in Mesh Multisig.',
+      support: 'Open Token Flow on any transaction in Transactions—then follow the branches.',
       beats: [
         {label: 'Start with the input', detail: 'The shared wallet supplied 10 ada. Only part of it went to the recipient.', visual: transfer('first')},
         {label: 'Follow the payment', detail: 'The upper branch shows 5 ada sent to an external address.', visual: transfer('second')},
@@ -163,32 +163,55 @@ const campaigns = [
     },
   },
   {
-    ...films.import, category: 'onboarding', audio: 'bed-01.mp3', preset: 'onboarding',
+    ...films.discovery, category: 'onboarding', audio: 'bed-01.mp3', preset: 'onboarding',
     copy: {
-      eyebrow: 'Import a wallet',
-      hook: 'Already have a Mesh Multisig wallet?',
-      support: 'Import your existing wallet from its JSON backup.',
+      eyebrow: 'CIP-0146 on-chain',
+      hook: 'Register once. Let co-signers discover it.',
+      support: 'Create the wallet first. Registration is a separate step on Info.',
       beats: [
-        {label: 'Choose Upload JSON', detail: 'Connect your wallet. Select the backup exported by Mesh Multisig.', visual: backup('first')},
-        {label: 'Review the backup', detail: 'Check the wallet details before you confirm the import.', visual: backup('second')},
-        {label: 'Open the existing wallet', detail: 'Open the library fund in Mesh Multisig. Its ada stays put.', visual: backup('result')},
+        {
+          label: 'Register from Info',
+          detail: 'Open Register Wallet. Mesh prepares a CIP-0146 registration with label 1854.',
+          visual: discovery('first'),
+        },
+        {
+          label: 'Sign like any spend',
+          detail: 'Co-signers approve the pending CIP-0146 wallet registration. Then it goes on-chain.',
+          visual: discovery('second'),
+        },
+        {
+          label: 'Discover on-chain',
+          detail: 'Co-signers open Import → Discover on-chain, find the wallet, and import. No funds move.',
+          visual: discovery('result'),
+        },
       ],
-      cta: 'Import your wallet', ctaPath: '/wallets/import-wallet',
+      cta: 'Discover on-chain', ctaPath: '/wallets/import-wallet?tab=discover',
     },
   },
   {
-    ...films.collateral, category: 'feature', audio: 'bed-02.mp3', preset: 'feature-demo',
-    masthead: 'Builder notes', features: {showHookVisual: false, showProgress: false},
+    ...films.cborImport, category: 'onboarding', audio: 'bed-02.mp3', preset: 'onboarding',
     copy: {
-      eyebrow: 'Plutus collateral · Preprod',
-      hook: 'What if the script fails?',
-      support: 'Collateral is separate from the payment.',
+      eyebrow: 'Import · Paste CBOR',
+      hook: 'Have the script hex? Rebuild the wallet.',
+      support: 'Paste native-script CBOR from an explorer, list every signer, then import.',
       beats: [
-        {label: 'Check the payment', detail: 'This draft spends a script input to pay 20 ada.', visual: script('first')},
-        {label: 'Identify the collateral', detail: 'Alice supplies a separate ada-only input from her connected wallet.', visual: script('second')},
-        {label: 'Compare the amounts', detail: 'On-chain script failure can cost Alice up to 5 ada.', visual: script('result')},
+        {
+          label: 'Paste the script CBOR',
+          detail: 'Open Import → Paste CBOR. Name the wallet and paste the hex. Mesh decodes the signing policy.',
+          visual: cbor('first'),
+        },
+        {
+          label: 'List every signer',
+          detail: 'One address per line. Key hashes must match the CBOR, and your connected stake address must be included.',
+          visual: cbor('second'),
+        },
+        {
+          label: 'Review and import',
+          detail: 'Confirm the policy and hash match, then import. The script is reconstructed; no funds move.',
+          visual: cbor('result'),
+        },
       ],
-      cta: 'Review script collateral',
+      cta: 'Paste CBOR', ctaPath: '/wallets/import-wallet?tab=cbor',
     },
   },
 ] satisfies CampaignDefinition[];

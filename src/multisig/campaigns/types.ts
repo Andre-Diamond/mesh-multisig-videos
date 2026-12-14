@@ -29,8 +29,8 @@ export type CampaignVisualKind =
   | 'vote-record'
   | 'pool-delegation'
   | 'treasury-chat'
-  | 'wallet-import'
-  | 'script-collateral';
+  | 'onchain-discovery'
+  | 'cbor-import';
 
 export type CampaignVisual = {
   kind?: CampaignVisualKind;
