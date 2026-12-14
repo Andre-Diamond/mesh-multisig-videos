@@ -24,5 +24,5 @@ Source: [`MeshJS/multisig` → `public/features` at `f35a5472461c1efabf29e341ca9
 
 ## Other current public previews
 
-- **Staking (07):** [`StakingPreview`](https://github.com/MeshJS/multisig/blob/587a627db21198ef6b3a7d84a5c3043a7dad9063/src/components/pages/homepage/previews.tsx) already shows delegation to **[MESH] Mesh Stake Pool**, an example APY, rewards and a withdrawal control. It does not show choosing Cedar Pool or reviewing an unsubmitted certificate. Keep the Cedar Pool illustration; do not use the already-delegated rewards card.
+- **Staking (07):** [`StakingPreview`](https://github.com/MeshJS/multisig/blob/587a627db21198ef6b3a7d84a5c3043a7dad9063/src/components/pages/homepage/previews.tsx) already shows delegation to **[MESH] Mesh Stake Pool**, an example APY, rewards and a withdrawal control. The film instead mirrors the wallet Staking page labels (**Select Stake Pool**, **Register & delegate**, pending **Register & delegate stake and vote.**) with the Cedar Pool illustration. Keep Cedar Pool; do not use the already-delegated rewards card.
 - **Token flow (04):** the [public interactive demo](https://github.com/MeshJS/multisig/blob/587a627db21198ef6b3a7d84a5c3043a7dad9063/src/components/pages/homepage/token-flow-demo.tsx) lets viewers explore transactions on preprod. It is the end-card destination, not the source of the supplied screenshot.

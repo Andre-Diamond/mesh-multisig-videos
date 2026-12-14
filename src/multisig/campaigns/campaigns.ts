@@ -16,7 +16,11 @@ const record = exhibit({
   kind: 'vote-record', badge: 'Example DRep', actionType: 'Info Action', vote: 'Yes',
   rows: ['Quarterly voting summary', 'One list would make recent decisions easier to find.'],
 });
-const pool = exhibit({kind: 'pool-delegation', badge: 'Cedar Pool', rows: ['CEDAR']});
+const pool = exhibit({
+  kind: 'pool-delegation', badge: 'Cedar Pool',
+  // Ticker, then illustrative Select Stake Pool metrics (no APY).
+  rows: ['CEDAR', '₳ 12.4M', '42%', '2.1%'],
+});
 const chat = exhibit({kind: 'treasury-chat', badge: 'Travel fund', rows: ['How much ada is free?', '30 ada', '70 ada']});
 const backup = exhibit({kind: 'wallet-import', badge: 'Library fund', rows: ['library-fund.json']});
 const script = exhibit({kind: 'script-collateral', badge: 'Script spend', rows: ['20 ada', '5 ada', 'Alice']});
@@ -120,13 +124,25 @@ const campaigns = [
     ...films.staking, category: 'feature', audio: 'bed-07.mp3', preset: 'feature-demo',
     features: {showHookVisual: false},
     copy: {
-      eyebrow: 'Treasury staking',
+      eyebrow: 'Stake & earn rewards',
       hook: 'Delegate stake. Keep your ada.',
-      support: 'No transfer to the pool is needed.',
+      support: 'Delegate your treasury to a Cardano stake pool. Withdrawals still need multisig.',
       beats: [
-        {label: 'Choose a pool', detail: 'In Staking, select the pool you want to delegate to.', visual: pool('first')},
-        {label: 'Prepare the certificate', detail: 'The certificate names the pool that will receive your delegation.', visual: pool('second')},
-        {label: 'Check the destination', detail: 'Confirm the certificate names Cedar Pool. It hasn’t been submitted yet.', visual: pool('result')},
+        {
+          label: 'Select a stake pool',
+          detail: 'In Staking, open Select Stake Pool and pick the pool that should receive the delegation.',
+          visual: pool('first'),
+        },
+        {
+          label: 'Register and delegate',
+          detail: 'With Status Inactive, create Register & delegate. If you are not already delegated to a DRep, it uses Auto-Abstain. Ada stays in the shared wallet.',
+          visual: pool('second'),
+        },
+        {
+          label: 'Wait for co-signers',
+          detail: 'The pending proposal names Cedar Pool. It is not on-chain until co-signers approve.',
+          visual: pool('result'),
+        },
       ],
       cta: 'Open Staking',
     },
